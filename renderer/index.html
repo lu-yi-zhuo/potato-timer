@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title" id="status-text">工作时间</h1>
+
+    <div class="timer-wrapper">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring__bg" cx="100" cy="100" r="90" />
+        <circle class="progress-ring__circle" id="progress-circle" cx="100" cy="100" r="90" />
+      </svg>
+      <div class="timer-display" id="timer-display">25:00</div>
+    </div>
+
+    <div class="tomato-count">
+      <div>今日完成番茄钟</div>
+      <div class="tomato-icons" id="tomato-icons"></div>
+    </div>
+
+    <div class="settings">
+      <div class="setting-item">
+        <label>工作时长（分钟）</label>
+        <input type="number" id="work-time-input" min="1" max="60" value="25">
+      </div>
+      <div class="setting-item">
+        <label>休息时长（分钟）</label>
+        <input type="number" id="break-time-input" min="1" max="30" value="5">
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-start" id="btn-start">开始</button>
+      <button class="btn btn-pause" id="btn-pause" disabled>暂停</button>
+      <button class="btn btn-reset" id="btn-reset">重置</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
