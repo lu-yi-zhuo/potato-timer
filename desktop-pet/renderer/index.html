@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desktop Pet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="pet-container">
+    <div class="speech-bubble" id="speech-bubble" hidden>
+      <span id="speech-text"></span>
+    </div>
+    <div class="pet" id="pet" data-state="idle" data-direction="right">
+      <div class="cat">
+        <!-- 大圆头 55% 高度 -->
+        <div class="head">
+          <!-- 耳朵 -->
+          <div class="ear ear-l">
+            <div class="ear-inner"></div>
+          </div>
+          <div class="ear ear-r">
+            <div class="ear-inner"></div>
+          </div>
+          <!-- 额头M纹 -->
+          <div class="forehead-mark"></div>
+          <!-- 眼睛 -->
+          <div class="eye eye-l">
+            <div class="pupil">
+              <div class="highlight"></div>
+              <div class="highlight-sm"></div>
+            </div>
+          </div>
+          <div class="eye eye-r">
+            <div class="pupil">
+              <div class="highlight"></div>
+              <div class="highlight-sm"></div>
+            </div>
+          </div>
+          <!-- 眨眼覆盖层 -->
+          <div class="blink-lid blink-lid-l"></div>
+          <div class="blink-lid blink-lid-r"></div>
+          <!-- 鼻子 -->
+          <div class="nose"></div>
+          <!-- W嘴 -->
+          <div class="mouth">
+            <div class="mouth-curve mouth-l"></div>
+            <div class="mouth-curve mouth-r"></div>
+          </div>
+          <!-- 胡须 -->
+          <div class="whiskers whiskers-l">
+            <div class="whisker w1"></div>
+            <div class="whisker w2"></div>
+            <div class="whisker w3"></div>
+          </div>
+          <div class="whiskers whiskers-r">
+            <div class="whisker w1"></div>
+            <div class="whisker w2"></div>
+            <div class="whisker w3"></div>
+          </div>
+          <!-- 腮红 -->
+          <div class="cheek cheek-l"></div>
+          <div class="cheek cheek-r"></div>
+        </div>
+        <!-- 身体 (头宽85%, 重叠8px) -->
+        <div class="body">
+          <div class="belly"></div>
+          <!-- 背部条纹 -->
+          <div class="stripe stripe-1"></div>
+          <div class="stripe stripe-2"></div>
+          <div class="stripe stripe-3"></div>
+          <!-- 前爪 -->
+          <div class="paw paw-l">
+            <div class="paw-pad"></div>
+          </div>
+          <div class="paw paw-r">
+            <div class="paw-pad"></div>
+          </div>
+        </div>
+        <!-- 尾巴 -->
+        <div class="tail">
+          <div class="tail-tip"></div>
+        </div>
+      </div>
+      <!-- 特效 -->
+      <div class="effects">
+        <div class="zzz" hidden>Z<span>z</span><span>z</span></div>
+        <div class="hearts" hidden>
+          <span class="heart">&hearts;</span>
+          <span class="heart">&hearts;</span>
+          <span class="heart">&hearts;</span>
+        </div>
+        <div class="food-particles" hidden>
+          <span class="particle"></span>
+          <span class="particle"></span>
+          <span class="particle"></span>
+        </div>
+      </div>
+    </div>
+    <div class="status-panel" id="status-panel" hidden>
+      <h4>Pixel</h4>
+      <div class="status-row">
+        <span class="label">饱食</span>
+        <div class="status-bar-bg"><div class="status-bar" id="hunger-bar"></div></div>
+      </div>
+      <div class="status-row">
+        <span class="label">心情</span>
+        <div class="status-bar-bg"><div class="status-bar" id="happiness-bar"></div></div>
+      </div>
+      <div class="status-row">
+        <span class="label">体力</span>
+        <div class="status-bar-bg"><div class="status-bar" id="energy-bar"></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="state.js"></script>
+  <script src="pet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

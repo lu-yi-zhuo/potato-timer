@@ -1,0 +1,871 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 220px;
+  height: 200px;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#pet-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ============================================
+   CAT - Q版正面坐姿橘幼猫
+   总高约 155px (头88 + 身体75 - 重叠8)
+   ============================================ */
+.pet {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 160px;
+  cursor: grab;
+}
+
+.pet:active { cursor: grabbing; }
+
+.cat {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* === HEAD ===
+   宽 100px, 高 88px, 圆脸偏上宽 */
+.head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 88px;
+  background: #f4a940;
+  border-radius: 50px 50px 46px 46px;
+  z-index: 5;
+  box-shadow:
+    inset 0 -8px 12px rgba(0,0,0,0.06),
+    inset 6px 0 8px rgba(255,255,255,0.08);
+}
+
+/* === EARS ===
+   三角外张, 粉色内耳 */
+.ear {
+  position: absolute;
+  top: -10px;
+  width: 28px;
+  height: 32px;
+  background: #f4a940;
+  z-index: 4;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.ear-l { left: 10px; transform: rotate(-8deg); }
+.ear-r { right: 10px; transform: rotate(8deg); }
+
+.ear-inner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 18px;
+  background: #ffb8c6;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* === FOREHEAD M-MARK === */
+.forehead-mark {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 10px;
+  z-index: 6;
+}
+
+.forehead-mark::before,
+.forehead-mark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2.5px solid #d08018;
+  border-radius: 0;
+}
+
+.forehead-mark::before {
+  left: 0;
+  border-right: 2.5px solid #d08018;
+  transform: rotate(-15deg);
+}
+
+.forehead-mark::after {
+  right: 0;
+  border-left: 2.5px solid #d08018;
+  transform: rotate(15deg);
+}
+
+/* === EYES ===
+   大圆眼, 眼中心在头高 1/3 处 (约 top:28px)
+   眼距略宽 */
+.eye {
+  position: absolute;
+  top: 28px;
+  width: 26px;
+  height: 28px;
+  background: #fff;
+  border-radius: 50%;
+  border: 2.5px solid #333;
+  z-index: 7;
+  overflow: hidden;
+}
+
+.eye-l { left: 16px; }
+.eye-r { right: 16px; }
+
+.pupil {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 18px;
+  background: #1a1a1a;
+  border-radius: 50%;
+}
+
+.highlight {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.highlight-sm {
+  position: absolute;
+  bottom: 5px;
+  left: 3px;
+  width: 4px;
+  height: 4px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+}
+
+/* === BLINK LIDS (for blink animation) === */
+.blink-lid {
+  position: absolute;
+  top: 28px;
+  width: 26px;
+  height: 0;
+  background: #f4a940;
+  border-radius: 50%;
+  z-index: 8;
+  transition: height 0.08s;
+}
+
+.blink-lid-l { left: 16px; }
+.blink-lid-r { right: 16px; }
+
+/* === NOSE ===
+   鼻在眼下方 14px, 小倒三角粉色 */
+.nose {
+  position: absolute;
+  top: 57px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 7px;
+  background: #ff8fa0;
+  border-radius: 50% 50% 40% 40%;
+  z-index: 7;
+}
+
+.nose::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 3px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+}
+
+/* === MOUTH - W shape === */
+.mouth {
+  position: absolute;
+  top: 63px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 10px;
+  z-index: 7;
+}
+
+.mouth-curve {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 7px;
+  border: 2px solid #555;
+  border-top: none;
+  background: transparent;
+}
+
+.mouth-l {
+  left: 0;
+  border-radius: 0 0 0 8px;
+  border-right: none;
+}
+
+.mouth-r {
+  right: 0;
+  border-radius: 0 0 8px 0;
+  border-left: none;
+}
+
+/* === WHISKERS ===
+   3根, 左右对称 */
+.whiskers {
+  position: absolute;
+  top: 58px;
+  z-index: 7;
+}
+
+.whiskers-l { left: -6px; }
+.whiskers-r { right: -6px; }
+
+.whisker {
+  position: absolute;
+  width: 20px;
+  height: 1.5px;
+  background: #555;
+  border-radius: 1px;
+}
+
+.whiskers-l .w1 { top: 0; transform: rotate(-8deg); }
+.whiskers-l .w2 { top: 6px; transform: rotate(0deg); }
+.whiskers-l .w3 { top: 12px; transform: rotate(8deg); }
+
+.whiskers-r .w1 { top: 0; transform: rotate(8deg); }
+.whiskers-r .w2 { top: 6px; transform: rotate(0deg); }
+.whiskers-r .w3 { top: 12px; transform: rotate(-8deg); }
+
+/* === CHEEKS (腮红) ===
+   半透明粉圆 */
+.cheek {
+  position: absolute;
+  top: 56px;
+  width: 14px;
+  height: 9px;
+  background: #ffb8c6;
+  border-radius: 50%;
+  opacity: 0.5;
+  z-index: 6;
+}
+
+.cheek-l { left: 10px; }
+.cheek-r { right: 10px; }
+
+/* === BODY ===
+   头宽85% = 85px, 与头重叠 8px */
+.body {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85px;
+  height: 72px;
+  background: #f4a940;
+  border-radius: 42px 42px 36px 36px;
+  z-index: 3;
+  box-shadow: inset 0 -6px 10px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+/* 白肚皮 */
+.belly {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 50px;
+  background: #fff5e6;
+  border-radius: 50% 50% 45% 45%;
+}
+
+/* 背部条纹 */
+.stripe {
+  position: absolute;
+  background: #d08018;
+  opacity: 0.35;
+  border-radius: 2px;
+}
+
+.stripe-1 {
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+}
+
+.stripe-2 {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 3px;
+}
+
+.stripe-3 {
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 3px;
+}
+
+/* === PAWS ===
+   两小圆坨 */
+.paw {
+  position: absolute;
+  bottom: -4px;
+  width: 22px;
+  height: 16px;
+  background: #f4a940;
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.paw-l { left: 12px; }
+.paw-r { right: 12px; }
+
+.paw-pad {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 9px;
+  background: #fff5e6;
+  border-radius: 50%;
+}
+
+/* === TAIL ===
+   弯曲尾巴, 长约头宽 0.9 倍 */
+.tail {
+  position: absolute;
+  bottom: 30px;
+  right: 2px;
+  width: 18px;
+  height: 50px;
+  z-index: 1;
+  transform-origin: bottom center;
+}
+
+.tail::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 50px;
+  background: #f4a940;
+  border-radius: 7px 7px 7px 7px;
+  transform: rotate(-15deg);
+  transform-origin: bottom center;
+}
+
+.tail-tip {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: #e08c20;
+  border-radius: 50%;
+}
+
+/* ============================================
+   ANIMATION STATES
+   ============================================ */
+
+/* --- IDLE: 微晃 + 呼吸 + 偶发眨眼 --- */
+.pet[data-state="idle"] .cat {
+  animation: idle-breathe 3s ease-in-out infinite;
+}
+
+.pet[data-state="idle"] .tail {
+  animation: tail-idle 2.5s ease-in-out infinite;
+}
+
+.pet[data-state="idle"] .blink-lid {
+  animation: blink 4s ease-in-out infinite;
+}
+
+@keyframes idle-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes tail-idle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { height: 0; }
+  95%, 97% { height: 28px; }
+}
+
+/* --- WALKING --- */
+.pet[data-state="walking"] .cat {
+  animation: walk-bob 0.4s ease-in-out infinite;
+}
+
+.pet[data-state="walking"] .tail {
+  animation: tail-walk 0.5s ease-in-out infinite;
+}
+
+.pet[data-state="walking"] .paw-l {
+  animation: paw-step 0.4s ease-in-out infinite;
+}
+
+.pet[data-state="walking"] .paw-r {
+  animation: paw-step 0.4s ease-in-out infinite 0.2s;
+}
+
+.pet[data-state="walking"] .blink-lid {
+  animation: blink 3s ease-in-out infinite;
+}
+
+@keyframes walk-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes tail-walk {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes paw-step {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* --- SLEEPING --- */
+.pet[data-state="sleeping"] .cat {
+  animation: sleep-breathe 3.5s ease-in-out infinite;
+}
+
+.pet[data-state="sleeping"] .eye {
+  height: 5px !important;
+  border-radius: 0 0 50% 50% !important;
+  margin-top: 14px;
+  border-top: none !important;
+}
+
+.pet[data-state="sleeping"] .pupil,
+.pet[data-state="sleeping"] .highlight,
+.pet[data-state="sleeping"] .highlight-sm {
+  display: none;
+}
+
+.pet[data-state="sleeping"] .blink-lid {
+  display: none;
+}
+
+.pet[data-state="sleeping"] .tail {
+  animation: tail-idle 5s ease-in-out infinite;
+}
+
+.pet[data-state="sleeping"] .zzz {
+  display: block !important;
+}
+
+.pet[data-state="sleeping"] .cheek {
+  opacity: 0.7;
+}
+
+@keyframes sleep-breathe {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.02, 0.98) translateY(2px); }
+}
+
+/* --- EATING --- */
+.pet[data-state="eating"] .head {
+  animation: eat-nod 0.45s ease-in-out infinite;
+}
+
+.pet[data-state="eating"] .tail {
+  animation: tail-walk 0.6s ease-in-out infinite;
+}
+
+.pet[data-state="eating"] .food-particles {
+  display: block !important;
+}
+
+.pet[data-state="eating"] .cheek {
+  opacity: 0.8;
+}
+
+.pet[data-state="eating"] .blink-lid {
+  animation: none;
+  height: 0;
+}
+
+@keyframes eat-nod {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px) rotate(-2deg); }
+}
+
+/* --- PLAYING --- */
+.pet[data-state="playing"] .cat {
+  animation: play-bounce 0.38s ease-in-out infinite;
+}
+
+.pet[data-state="playing"] .tail {
+  animation: tail-wag 0.2s ease-in-out infinite;
+}
+
+.pet[data-state="playing"] .hearts {
+  display: block !important;
+}
+
+.pet[data-state="playing"] .cheek {
+  opacity: 0.8;
+  background: #ff9eb5;
+}
+
+.pet[data-state="playing"] .blink-lid {
+  animation: none;
+  height: 0;
+}
+
+@keyframes play-bounce {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-16px) rotate(4deg); }
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
+}
+
+/* --- SAD --- */
+.pet[data-state="sad"] .cat {
+  animation: sad-droop 3s ease-in-out infinite;
+}
+
+.pet[data-state="sad"] .ear-l { transform: rotate(-25deg) !important; }
+.pet[data-state="sad"] .ear-r { transform: rotate(25deg) !important; }
+
+.pet[data-state="sad"] .eye {
+  height: 18px;
+}
+
+.pet[data-state="sad"] .pupil {
+  width: 12px;
+  height: 14px;
+  bottom: 1px;
+}
+
+.pet[data-state="sad"] .highlight {
+  width: 5px;
+  height: 5px;
+}
+
+.pet[data-state="sad"] .mouth-l {
+  border-radius: 8px 0 0 0;
+  border: 2px solid #555;
+  border-bottom: none;
+  border-right: none;
+}
+
+.pet[data-state="sad"] .mouth-r {
+  border-radius: 0 8px 0 0;
+  border: 2px solid #555;
+  border-bottom: none;
+  border-left: none;
+}
+
+.pet[data-state="sad"] .tail {
+  animation: tail-idle 5s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.pet[data-state="sad"] .cheek {
+  opacity: 0.25;
+}
+
+.pet[data-state="sad"] .blink-lid {
+  animation: blink-sad 5s ease-in-out infinite;
+}
+
+@keyframes sad-droop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes blink-sad {
+  0%, 85%, 100% { height: 0; }
+  88%, 92% { height: 18px; }
+}
+
+/* === DIRECTION FLIP === */
+.pet[data-direction="left"] .cat {
+  transform: scaleX(-1);
+}
+
+.pet[data-state="idle"][data-direction="left"] .cat {
+  animation: idle-breathe-flip 3s ease-in-out infinite;
+}
+
+@keyframes idle-breathe-flip {
+  0%, 100% { transform: scaleX(-1) translateY(0); }
+  50% { transform: scaleX(-1) translateY(-3px); }
+}
+
+.pet[data-state="walking"][data-direction="left"] .cat {
+  animation: walk-bob-flip 0.4s ease-in-out infinite;
+}
+
+@keyframes walk-bob-flip {
+  0%, 100% { transform: scaleX(-1) translateY(0) rotate(-1deg); }
+  50% { transform: scaleX(-1) translateY(-4px) rotate(1deg); }
+}
+
+.pet[data-state="playing"][data-direction="left"] .cat {
+  animation: play-bounce-flip 0.38s ease-in-out infinite;
+}
+
+@keyframes play-bounce-flip {
+  0%, 100% { transform: scaleX(-1) translateY(0) rotate(-4deg); }
+  50% { transform: scaleX(-1) translateY(-16px) rotate(4deg); }
+}
+
+.pet[data-state="sleeping"][data-direction="left"] .cat {
+  animation: sleep-breathe-flip 3.5s ease-in-out infinite;
+}
+
+@keyframes sleep-breathe-flip {
+  0%, 100% { transform: scaleX(-1) scale(1) translateY(0); }
+  50% { transform: scaleX(-1) scale(1.02, 0.98) translateY(2px); }
+}
+
+.pet[data-state="sad"][data-direction="left"] .cat {
+  animation: sad-droop-flip 3s ease-in-out infinite;
+}
+
+@keyframes sad-droop-flip {
+  0%, 100% { transform: scaleX(-1) translateY(0); }
+  50% { transform: scaleX(-1) translateY(3px); }
+}
+
+/* ============================================
+   EFFECTS
+   ============================================ */
+.effects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.zzz {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #6699cc;
+  font-family: serif;
+  animation: zzz-float 2s ease-in-out infinite;
+}
+
+.zzz span { display: inline-block; }
+.zzz span:nth-child(1) { font-size: 13px; animation: zzz-float 2s ease-in-out infinite 0.3s; }
+.zzz span:nth-child(2) { font-size: 10px; animation: zzz-float 2s ease-in-out infinite 0.6s; opacity: 0.5; }
+
+@keyframes zzz-float {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-10px); opacity: 0.3; }
+}
+
+.hearts {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.heart {
+  display: inline-block;
+  color: #ff4d6d;
+  font-size: 15px;
+  margin: 0 2px;
+  animation: heart-rise 0.9s ease-out infinite;
+}
+
+.heart:nth-child(2) { animation-delay: 0.2s; color: #ff6b8a; }
+.heart:nth-child(3) { animation-delay: 0.4s; color: #ff85a1; font-size: 12px; }
+
+@keyframes heart-rise {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-22px) scale(0.4); opacity: 0; }
+}
+
+.food-particles {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.particle {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin: 0 3px;
+  animation: food-pop 0.55s ease-out infinite;
+}
+
+.particle:nth-child(1) { background: #8B5E3C; }
+.particle:nth-child(2) { background: #cd853f; animation-delay: 0.15s; }
+.particle:nth-child(3) { background: #daa520; animation-delay: 0.3s; }
+
+@keyframes food-pop {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-16px) scale(0.2); opacity: 0; }
+}
+
+/* ============================================
+   SPEECH BUBBLE
+   ============================================ */
+.speech-bubble {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 2px solid #444;
+  border-radius: 14px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-family: 'Microsoft YaHei', sans-serif;
+  color: #333;
+  white-space: nowrap;
+  z-index: 50;
+  box-shadow: 2px 3px 6px rgba(0,0,0,0.1);
+  animation: bubble-in 0.3s ease-out;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #444;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: #fff;
+  z-index: 1;
+}
+
+@keyframes bubble-in {
+  0% { transform: translateX(-50%) scale(0); opacity: 0; }
+  70% { transform: translateX(-50%) scale(1.08); }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* ============================================
+   STATUS PANEL
+   ============================================ */
+.status-panel {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 150px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  z-index: 60;
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+
+.status-panel h4 {
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #f4a940;
+  text-align: center;
+  font-weight: bold;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+  gap: 6px;
+}
+
+.status-row .label {
+  width: 32px;
+  font-size: 11px;
+  color: #666;
+}
+
+.status-bar-bg {
+  flex: 1;
+  height: 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.status-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+#hunger-bar { background: linear-gradient(90deg, #ff8c42, #ffb347); }
+#happiness-bar { background: linear-gradient(90deg, #ff6b8a, #ffb3c6); }
+#energy-bar { background: linear-gradient(90deg, #4ecdc4, #a8edea); }
